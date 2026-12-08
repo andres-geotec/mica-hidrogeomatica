@@ -1,5 +1,8 @@
 \documentclass[letterpaper, 12pt]{article}
 \usepackage[spanish, es-lcroman]{babel}
+% Instalación si falta el paquete: sudo tlmgr install natbib
+% natbib agrega citas autor-fecha como (Autor, año) mediante \citep.
+\usepackage[authoryear,round]{natbib}
 
 \begin{document}
 Portada
@@ -54,9 +57,10 @@ Portada
 [texo]
 
 \section{Conclusiones}
-[texo]\cite{BOHLECARBONELL201414}.
+[texo], texto citado de ejemplo \citep[p. 73]{BOHLECARBONELL201414}.
 
 % Bibliografía
-\bibliographystyle{plain}
+% apalike genera referencias autor-fecha compatibles con el formato APA básico.
+\bibliographystyle{apalike}
 \bibliography{referencias}
 \end{document}
