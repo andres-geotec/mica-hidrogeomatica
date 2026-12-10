@@ -1,0 +1,17 @@
+\section{Descripción del área de estudio}
+La delimitación territorial del proytecto es la cuenca "Río Lerma 1".
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\linewidth]{./imgs/mapa_regiones_hidrologicas.png}
+  \caption{\label{fig:mapa_regiones_hidrologicas}XX.}
+\end{figure}
+
+\subsection{Delimitación territorial}
+\noindent Descargar y cargar los límites administrativos (estatales/nacionales) mediante geodata::gadm() o cargando capas vectoriales con sf::st\_read().
+
+\subsection{Modelado topográfico regional}
+Descargar el Modelo Digital de Elevación (DEM) con elevatr::get\_elev\_raster() y generar un mapa de sombras (hillshade) combinando terra::terrain() (pendiente y aspecto) y terra::shade().
+
+\subsection{Contexto hidroclimático nacional}
+Caracterizar el balance de energía superficial ($R_n$, $H$, $LE$) y la razón de Bowen ($\beta = H/LE$) utilizando los productos de ERA5-Land procesados con ecmwfr y terra2more\_horiz.

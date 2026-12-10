@@ -1,11 +1,31 @@
 \documentclass[letterpaper, 12pt]{article}
 \usepackage[spanish, es-lcroman]{babel}
+
+\usepackage[T1]{fontenc} % para que pdflatex cargue fuentes externas
+\usepackage[sf]{noto} % Usa Noto Sans como la tipografía principal del documento.
+\usepackage[utf8]{inputenc}
+
+\usepackage{longtable} % Para tablas largas
+\usepackage{array} % Para tablas largas
+
+\usepackage{graphicx} % para imagenes
+\usepackage{float} % Para fijar figuras en el punto exacto usando H.
+
 % Instalación si falta el paquete: sudo tlmgr install natbib
 % natbib agrega citas autor-fecha como (Autor, año) mediante \citep.
 \usepackage[authoryear,round]{natbib}
 
 \usepackage[]{geometry}
-\geometry{letterpaper, top=4.23cm, bottom=2.5cm, right=3cm, left=3cm}
+\geometry{letterpaper, top=2.5cm, bottom=2.5cm, right=2.5cm, left=2.5cm}
+
+% interlineado
+\linespread{1.15}\selectfont % establecer el interlineado en 1,15
+\setlength{\parskip}{8pt} % espaciado entre párrafos
+
+\renewcommand{\familydefault}{\sfdefault} % fuerza a que todo el documento (incluyendo los títulos) use la fuente Sans por defecto
+
+% Ajustar la altura del encabezado en geometry para evitar advertencias de "headheight too small"
+\geometry{headheight=2.2cm, top=2.5cm}
 
 \begin{document}
 Portada
@@ -20,14 +40,12 @@ Portada
 \end{itemize}
 
 \section{Introducción}
-[texo]
+\noindent Contextualizar la importancia del análisis morfométrico e hidroclimático de la cuenca para la gestión del recurso hídrico. Plantea el objetivo general del trabajo y la metodología basada en herramientas geomáticas y programación en R.
 
-\section{Descripción del área de estudio}
-Toluca.
-
-(ubicación en el contexto geográfico-climático de México. \textbf{Lo defino yo})
+\input{./docs/02-descripcion}
 
 \section{Límite de cuenca}
+(Calcular desde un dem)
 [texo]
 
 \section{Estaciones meteorológicas}
@@ -60,7 +78,7 @@ Toluca.
 [texo]
 
 \section{Conclusiones}
-[texo], texto citado de ejemplo \citep[p. 73]{BOHLECARBONELL201414}.
+[texo], texto citado de ejemplo \citep[]{BOHLECARBONELL201414}.
 
 % Bibliografía
 % apalike genera referencias autor-fecha compatibles con el formato APA básico.
