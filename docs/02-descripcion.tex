@@ -10,6 +10,12 @@ La delimitación territorial del proytecto es la cuenca "Río Lerma 1".
 \subsection{Delimitación territorial}
 \noindent Descargar y cargar los límites administrativos (estatales/nacionales) mediante geodata::gadm() o cargando capas vectoriales con sf::st\_read().
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\linewidth]{./imgs/mapa_cuenca_lerma1.png}
+  \caption{\label{fig:mapa_cuenca_lerma1}XX.}
+\end{figure}
+
 \subsection{Modelado topográfico regional}
 Descargar el Modelo Digital de Elevación (DEM) con elevatr::get\_elev\_raster() y generar un mapa de sombras (hillshade) combinando terra::terrain() (pendiente y aspecto) y terra::shade().
 
