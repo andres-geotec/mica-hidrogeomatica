@@ -7,15 +7,15 @@ La delimitación territorial del proytecto es la cuenca "Río Lerma 1".
   \caption{\label{fig:mapa_regiones_hidrologicas}XX.}
 \end{figure}
 
-\begin{table}[ht]
+\begin{table}[htbp]
   \centering
   \begin{tabular}{|c|l|}
     \hline
     \multicolumn{1}{|c|}{\textbf{Id de la región hidrológica}} & \multicolumn{1}{c|}{\textbf{Nombre de la región hidrológica}} \\ \hline
-    9 & Golfo Norte \\ \hline 
-    13 & Aguas del Valle de México \\ \hline
-    8 & Lerma Santiago Pacífico \\ \hline
-    4 & Balsas \\ \hline
+    09 &               Golfo Norte\\\hline 
+    13 & Aguas del Valle de México\\\hline
+    08 &   Lerma Santiago Pacífico\\\hline
+    04 &                    Balsas\\\hline
   \end{tabular}
   \caption{XX.}
   \label{tab:x}
@@ -33,11 +33,11 @@ La delimitación territorial del proytecto es la cuenca "Río Lerma 1".
 
 \begin{longtable}{|l|l|l|}
   \hline
-  \multicolumn{1}{|c|}{\textbf{Clave}} & \multicolumn{1}{c|}{\textbf{Nombre}} & \multicolumn{1}{c|}{\textbf{Entidad}} \\ \hline
+  \multicolumn{1}{|c|}{\textbf{Clave}} & \multicolumn{1}{c|}{\textbf{Nombre}} & \multicolumn{1}{c|}{\textbf{Entidad}} \\\hline
   \endfirsthead
 
-  \multicolumn{2}{r}{\footnotesize\textit{Continuación de la Tabla \thetable}} \\ \hline
-  \multicolumn{1}{|c|}{\textbf{Clave municipal}} & \multicolumn{1}{c|}{\textbf{Nombre}} & \multicolumn{1}{c|}{\textbf{Entidad}} \\ \hline
+  \multicolumn{2}{r}{\footnotesize\textit{Continuación de la Tabla \thetable}} \\\hline
+  \multicolumn{1}{|c|}{\textbf{Clave municipal}} & \multicolumn{1}{c|}{\textbf{Nombre}} & \multicolumn{1}{c|}{\textbf{Entidad}} \\\hline
   \endhead
 
   \hline
@@ -86,6 +86,12 @@ La delimitación territorial del proytecto es la cuenca "Río Lerma 1".
 
 \subsection{Modelado topográfico regional}
 Descargar el Modelo Digital de Elevación (DEM) con elevatr::get\_elev\_raster() y generar un mapa de sombras (hillshade) combinando terra::terrain() (pendiente y aspecto) y terra::shade().
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\linewidth]{./imgs/hillshade_cuenca_lerma1.png}
+  \caption{\label{fig:hillshade_cuenca_lerma1}XX.}
+\end{figure}
 
 
 \subsection{Contexto hidroclimático nacional}
