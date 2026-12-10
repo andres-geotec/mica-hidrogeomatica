@@ -11,6 +11,12 @@ cuenca_zoom <- cuencas[cuencas$id_cuenca == 1201, ]
 muns <- st_transform(muns, st_crs(cuencas))
 muns_en_cuenca <- muns[lengths(st_intersects(muns, cuenca_zoom)) > 0, ]
 muns_en_cuenca <- st_make_valid(muns_en_cuenca)
+municipios_intersectan <- unique(
+  st_drop_geometry(muns_en_cuenca)[c("cve_mun", "nom_mun", "nom_ent")]
+)
+cat("\nMunicipios que intersectan con id_cuenca = 1201:\n")
+print(municipios_intersectan, row.names = FALSE)
+
 muns_en_cuenca <- st_intersection(muns_en_cuenca["nom_mun"], cuenca_zoom)
 muns_etiquetas <- aggregate(
   muns_en_cuenca,

@@ -1,75 +1,87 @@
 library(sf)
+library(terra)
+library(elevatr)
 library(ggplot2)
 
 setwd("/Users/geotec/school/CentroGeo/MCIG/4cuatri/Hidrogeomatica/proyecto/")
 
-cuencas <- st_read("./data_original/cuencas2020.gpkg")
-ents <- st_read("./data_original/estados2020.gpkg")
-muns <- st_read("./data_original/municipios2020.gpkg")
-
+cuencas <- st_read("./data_original/cuencas2020.gpkg", quiet = TRUE)
 cuenca_zoom <- cuencas[cuencas$id_cuenca == 1201, ]
-muns <- st_transform(muns, st_crs(cuencas))
-muns_en_cuenca <- muns[lengths(st_intersects(muns, cuenca_zoom)) > 0, ]
-muns_en_cuenca <- st_make_valid(muns_en_cuenca)
-muns_en_cuenca <- st_intersection(muns_en_cuenca["nom_mun"], cuenca_zoom)
-muns_etiquetas <- aggregate(
-  muns_en_cuenca,
-  by = list(nom_mun = muns_en_cuenca$nom_mun),
-  FUN = function(x) x[1]
+if (nrow(cuenca_zoom) != 1L) {
+  stop("Se esperaba exactamente una cuenca con id_cuenca = 1201.")
+}
+
+dem_descarga <- elevatr::get_elev_raster(
+  locations = cuenca_zoom,
+  z = 10,
+  clip = "locations"
 )
-muns_etiquetas <- st_point_on_surface(muns_etiquetas)
+if (is.null(dem_descarga)) {
+  stop("No se pudo descargar el DEM. Verifica la conexión y vuelve a intentarlo.")
+}
 
+dir.create("./data_procesada", showWarnings = FALSE, recursive = TRUE)
+dem <- terra::rast(dem_descarga)
+terra::writeRaster(
+  dem,
+  filename = "./data_procesada/dem_cuenca_lerma1.tif",
+  overwrite = TRUE
+)
+
+pendiente <- terra::terrain(dem, v = "slope", unit = "radians")
+aspecto <- terra::terrain(dem, v = "aspect", unit = "radians")
+hillshade <- terra::shade(
+  pendiente,
+  aspecto,
+  angle = 45,
+  direction = 45
+)
+terra::writeRaster(
+  hillshade,
+  filename = "./data_procesada/hillshade_cuenca_lerma1.tif",
+  overwrite = TRUE
+)
+
+hillshade_df <- as.data.frame(hillshade, xy = TRUE, na.rm = TRUE)
+names(hillshade_df)[3] <- "hillshade"
 limites_zoom <- st_bbox(cuenca_zoom)
-margen_x <- (limites_zoom[["xmax"]] - limites_zoom[["xmin"]]) * 0.15
-margen_y <- (limites_zoom[["ymax"]] - limites_zoom[["ymin"]]) * 0.10
 
-mapa_cuenca_lerma1 <- ggplot() +
-  geom_sf(
-    data = cuencas,
-    aes(fill = factor(id_rha)),
-    color = "grey65",
-    linewidth = 0.01
+mapa_topografico <- ggplot() +
+  geom_raster(
+    data = hillshade_df,
+    aes(x = x, y = y, fill = hillshade)
   ) +
-  geom_sf(data = ents, fill = NA, color = "black", linewidth = 0.55) +
-  geom_sf(data = muns, fill = NA, color = "grey35", linewidth = 0.12) +
+  scale_fill_gradient(
+    name = "Sombreado",
+    low = "grey10",
+    high = "grey95"
+  ) +
   geom_sf(
     data = cuenca_zoom,
-    fill = "#FF2C2C",
-    color = "#C62828",
-    alpha = 0.45,
-    linewidth = 1,
-    inherit.aes = FALSE
+    fill = NA,
+    color = "#D73027",
+    linewidth = 0.8
   ) +
-  geom_sf_label(
-    data = muns_etiquetas,
-    aes(label = nom_mun),
-    color = "black",
-    fill = "#FFFFFFE6",
-    label.padding = grid::unit(0.08, "lines"),
-    linewidth = 0,
-    fontface = "bold",
-    size = 2.5
-  ) +
-  scale_fill_viridis_d(name = "RHA", option = "mako") +
   coord_sf(
-    xlim = c(limites_zoom[["xmin"]] - margen_x, limites_zoom[["xmax"]] + margen_x),
-    ylim = c(limites_zoom[["ymin"]] - margen_y, limites_zoom[["ymax"]] + margen_y),
+    xlim = c(limites_zoom[["xmin"]], limites_zoom[["xmax"]]),
+    ylim = c(limites_zoom[["ymin"]], limites_zoom[["ymax"]]),
     expand = FALSE
   ) +
   labs(
-    title = "Municipios de la cuenca Río Lerma 1",
-    # subtitle = "Municipios que intersectan la cuenca"
+    title = "Modelo topográfico de la cuenca Río Lerma 1",
+    subtitle = "Hillshade derivado del DEM",
+    x = NULL,
+    y = NULL
   ) +
   theme_minimal()
 
 ggsave(
-  filename = "./imgs/mapa_cuenca_lerma1.png",
-  plot = mapa_cuenca_lerma1,
+  filename = "./imgs/hillshade_cuenca_lerma1.png",
+  plot = mapa_topografico,
   width = 10,
   height = 8,
   dpi = 300,
   bg = "white"
 )
 
-print(mapa_cuenca_lerma1)
-
+print(mapa_topografico)

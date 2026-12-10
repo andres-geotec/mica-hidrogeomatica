@@ -14,6 +14,12 @@ cuencas_en_zoom <- cuencas[
   c("id_rha", "nom_rha")
 ]
 cuencas_en_zoom <- st_intersection(cuencas_en_zoom, estado_zoom["cve_ent"])
+regiones_intersectan <- unique(
+  st_drop_geometry(cuencas_en_zoom)[c("id_rha", "nom_rha")]
+)
+cat("\nRegiones hidrológicas que intersectan con cve_ent = \"15\":\n")
+print(regiones_intersectan, row.names = FALSE)
+
 cuencas_etiquetas <- aggregate(
   cuencas_en_zoom,
   by = list(id_rha = cuencas_en_zoom$id_rha),
@@ -21,7 +27,7 @@ cuencas_etiquetas <- aggregate(
 )
 cuencas_etiquetas <- st_point_on_surface(cuencas_etiquetas)
 
-mapa_regiones_hidrologicas.png <- ggplot() +
+mapa_regiones_hidrologicas <- ggplot() +
   geom_sf(
     data = cuencas,
     aes(fill = factor(id_rha)),
@@ -61,11 +67,11 @@ mapa_regiones_hidrologicas.png <- ggplot() +
 
 ggsave(
   filename = "./imgs/mapa_regiones_hidrologicas.png",
-  plot = mapa_regiones_hidrologicas.png,
+  plot = mapa_regiones_hidrologicas,
   width = 10,
   height = 8,
   dpi = 300,
   bg = "white"
 )
 
-print(mapa_regiones_hidrologicas.png)
+print(mapa_regiones_hidrologicas)

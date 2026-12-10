@@ -7,6 +7,21 @@ La delimitación territorial del proytecto es la cuenca "Río Lerma 1".
   \caption{\label{fig:mapa_regiones_hidrologicas}XX.}
 \end{figure}
 
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{|c|l|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Id de la región hidrológica}} & \multicolumn{1}{c|}{\textbf{Nombre de la región hidrológica}} \\ \hline
+    9 & Golfo Norte \\ \hline 
+    13 & Aguas del Valle de México \\ \hline
+    8 & Lerma Santiago Pacífico \\ \hline
+    4 & Balsas \\ \hline
+  \end{tabular}
+  \caption{XX.}
+  \label{tab:x}
+\end{table}
+
+
 \subsection{Delimitación territorial}
 \noindent Descargar y cargar los límites administrativos (estatales/nacionales) mediante geodata::gadm() o cargando capas vectoriales con sf::st\_read().
 
@@ -16,8 +31,62 @@ La delimitación territorial del proytecto es la cuenca "Río Lerma 1".
   \caption{\label{fig:mapa_cuenca_lerma1}XX.}
 \end{figure}
 
+\begin{longtable}{|l|l|l|}
+  \hline
+  \multicolumn{1}{|c|}{\textbf{Clave}} & \multicolumn{1}{c|}{\textbf{Nombre}} & \multicolumn{1}{c|}{\textbf{Entidad}} \\ \hline
+  \endfirsthead
+
+  \multicolumn{2}{r}{\footnotesize\textit{Continuación de la Tabla \thetable}} \\ \hline
+  \multicolumn{1}{|c|}{\textbf{Clave municipal}} & \multicolumn{1}{c|}{\textbf{Nombre}} & \multicolumn{1}{c|}{\textbf{Entidad}} \\ \hline
+  \endhead
+
+  \hline
+  \multicolumn{2}{r}{\footnotesize\textit{Continúa en la siguiente página...}} \\
+  \endfoot
+
+  % \hline
+  % \multicolumn{2}{c}{} \\[-10pt]
+  % \caption{.}
+  \endlastfoot
+  004 &  Cuajimalpa de Morelos & Ciudad de México\\\hline
+  008 & La Magdalena Contreras & Ciudad de México\\\hline
+  012 &                Tlalpan & Ciudad de México\\\hline
+  005 &     Almoloya de Juárez &           México\\\hline
+  006 &       Almoloya del Río &           México\\\hline
+  012 &               Atizapán &           México\\\hline
+  018 &               Calimaya &           México\\\hline
+  019 &              Capulhuac &           México\\\hline
+  027 &            Chapultepec &           México\\\hline
+  037 &           Huixquilucan &           México\\\hline
+  038 &          Isidro Fabela &           México\\\hline
+  043 &              Xalatlaco &           México\\\hline
+  046 &             Jilotzingo &           México\\\hline
+  047 &             Jiquipilco &           México\\\hline
+  049 &             Joquicingo &           México\\\hline
+  051 &                  Lerma &           México\\\hline
+  072 &                  Rayón &           México\\\hline
+  073 &    San Antonio la Isla &           México\\\hline
+  054 &                Metepec &           México\\\hline
+  055 &          Mexicaltzingo &           México\\\hline
+  057 &    Naucalpan de Juárez &           México\\\hline
+  060 &         Nicolás Romero &           México\\\hline
+  062 &              Ocoyoacac &           México\\\hline
+  063 &                Ocuilan &           México\\\hline
+  067 &            Otzolotepec &           México\\\hline
+  106 &                 Toluca &           México\\\hline
+  115 &             Xonacatlán &           México\\\hline
+  118 &           Zinacantepec &           México\\\hline
+  076 &       San Mateo Atenco &           México\\\hline
+  086 &          Temascaltepec &           México\\\hline
+  087 &                Temoaya &           México\\\hline
+  090 &      Tenango del Valle &           México\\\hline
+  098 &            Texcalyacac &           México\\\hline
+  101 &          Tianguistenco &           México\\\hline
+\end{longtable}
+
 \subsection{Modelado topográfico regional}
 Descargar el Modelo Digital de Elevación (DEM) con elevatr::get\_elev\_raster() y generar un mapa de sombras (hillshade) combinando terra::terrain() (pendiente y aspecto) y terra::shade().
+
 
 \subsection{Contexto hidroclimático nacional}
 Caracterizar el balance de energía superficial ($R_n$, $H$, $LE$) y la razón de Bowen ($\beta = H/LE$) utilizando los productos de ERA5-Land procesados con ecmwfr y terra2more\_horiz.
