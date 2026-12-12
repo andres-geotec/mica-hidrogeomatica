@@ -5,6 +5,15 @@
 \usepackage[sf]{noto} % Usa Noto Sans como la tipografía principal del documento.
 \usepackage[utf8]{inputenc}
 
+\usepackage{tocbibind} % lista los índices en el índice
+\usepackage[figure]{totalcount}
+% Sobreescribir nombres predeterminados de babel en español
+\addto\captionsspanish{%
+  \renewcommand{\contentsname}{Índice general}% Cambia "Índice" por "Índice general"
+  \renewcommand{\tablename}{Tabla}% Cambia "Cuadro" por "Tabla" en los pies de tabla
+  \renewcommand{\listtablename}{Índice de tablas}% Cambia "Índice de cuadros" por "Índice de tablas"
+}
+
 \usepackage{longtable} % Para tablas largas
 \usepackage{array} % Para tablas largas
 
