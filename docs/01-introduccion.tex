@@ -1,0 +1,18 @@
+\section{Introducción}
+% \noindent Contextualizar la importancia del análisis morfométrico e hidroclimático de la cuenca para la gestión del recurso hídrico. Plantea el objetivo general del trabajo y la metodología basada en herramientas geomáticas y programación en R.
+
+El análisis morfométrico e hidroclimático de una cuenca mediante herramientas geomáticas es esencial para comprender su funcionamiento hidrológico y evaluar la oferta y vulnerabilidad del recurso hídrico. El estudio cuantitativo de los parámetros morfológicos (tales como el área, el perímetro, el índice de compacidad de Gravelius y los factores de forma) permite inferir el comportamiento del escurrimiento superficial, el tiempo de concentración de las aguas y la susceptibilidad de la cuenca a generar avenidas máximas o crecidas repentinas. Asimismo, el análisis del relieve y de la pendiente media determina la velocidad del flujo superficial y su capacidad erosiva, mientras que la caracterización de la red de drenaje mediante el ordenamiento jerárquico de Strahler y la densidad de corrientes refleja la resistencia litológica y la respuesta estructural del terreno \citep[]{paredes_valdez_2026}.
+
+A la par de la caracterización física, el componente hidroclimático aborda el estado medio de la atmósfera y la distribución espacio-temporal de la temperatura y la precipitación. El estudio del balance de energía superficial ($R_n = H + LE + G$) y la razón de Bowen ($\beta = H/LE$) permite cuantificar qué proporción de la radiación neta disponible calienta el aire o se destina al proceso de evapotranspiración. La integración de estos factores mediante la interpolación espacial de variables meteorológicas y la aplicación de la clasificación climática de Wladimir Köppen modificada por Enriqueta García para México proporciona un diagnóstico preciso de las condiciones ambientales que condicionan la disponibilidad hídrica regional \citep{inegi_clima_2004}.
+
+\subsection{Datos de insumo}
+El presente estudio aplica esta metodología multidisciplinaria a la cuenca \textit{Río Lerma 1}, perteneciente a la Región Hidrológica \textit{Lerma Santiago Pacífico}, una de las regiones hidrográficas de mayor relevancia demográfica, agrícola e industrial en el país.
+
+Para garantizar la reproducibilidad y precisión del análisis cartográfico y numérico desarrollado en el lenguaje de programación R, se utilizan los siguientes conjuntos de datos y fuentes oficiales:
+
+\begin{itemize}
+  \item \textbf{Delimitación de Cuencas Hidrográficas:} Capa vectorial de cuencas de disponibilidad hídrica provista por la \textit{Infraestructura de Datos Espaciales Forestales} de la \textit{Comisión Nacional Forestal} \citep{idefor_cuencas_2020}.
+  \item \textbf{Límites Político-Administrativos (Estatales y Municipales):} Geometría oficial obtenida de la plataforma \textit{Gestor de Mapas} del \textit{Consejo Nacional de Humanidades, Ciencias y Tecnologías} \citep{gema_conahcyt}.
+  \item \textbf{Información Climatológica y Estaciones:} Datos de normales climatológicas mensuales extraídos del catálogo del Servicio Meteorológico Nacional (SMN) y criterios de delimitación climática del INEGI \citep{smn_normales}.
+  \item \textbf{Modelado Numérico de Terreno y Reanálisis:} Modelos Digitales de Elevación (DEM) para la caracterización topográfica y datos de Copernicus Climate Change Service ERA5-Land para el balance energético de la superficie \citep{era5_land_cds}.
+\end{itemize}
