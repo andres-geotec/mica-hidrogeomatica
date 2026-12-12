@@ -1,0 +1,33 @@
+\subsection{Caracterización de la red de drenaje}
+
+\subsubsection{Red de drenaje}
+La red se obtuvo a partir de la acumulación D8 calculada sobre el DEM acondicionado con un área de contexto de 10 km. Se conservaron las celdas con al menos 100 celdas, umbral equivalente a aproximadamente 0,516 km$^{2}$ con la resolución de 71,86 m. La red se vectorizó y se recortó al polígono de la cuenca Río Lerma 1 para medir las corrientes dentro del área de estudio.
+
+La longitud vectorial total estimada es de 2.581,17 km, distribuida en 1.915 segmentos, y la densidad de drenaje es de 1,248 km/km$^{2}$ para un área de 2.068,14 km$^{2}$. Estas longitudes consideran la geometría de los segmentos, incluidas sus trayectorias diagonales.
+% ; por ello no son directamente equivalentes a la aproximación ráster anterior, que multiplicaba el número de celdas por la resolución lineal.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{./img/02-delimitacion/red_drenaje_d8_lerma1.png}
+  \caption{\label{fig:red_drenaje_d8_lerma1}Red de drenaje extraída con un umbral de 100 celdas, sobre el sombreado del relieve y el límite de la cuenca Río Lerma 1.}
+\end{figure}
+
+\subsubsection{Orden de drenaje}
+Los cauces se jerarquizaron con la herramienta de orden de Strahler de WhiteboxTools, usando el puntero D8 y la codificación ESRI. El orden máximo dentro de la cuenca es seis. La trayectoria conectada de mayor longitud, orientada según el flujo D8, mide 103,22 km.
+% , este valor corresponde a una ruta continua de la red y no a la suma de todos los segmentos de sexto orden.
+
+\input{./docs/02-delimitacion-red_drenaje-tabla.tex}
+
+Los órdenes primero a tercero reúnen aproximadamente el 91.9\% de la longitud total. Esto refleja el predominio de bajo orden y la convergencia hacia cauces jerárquicamente mayores. El mapa permite distinguir los tramos de orden superior, que forman los ejes colectores de la red.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{./img/02-delimitacion/ordenes_strahler_d8_lerma1.png}
+  \caption{\label{fig:ordenes_strahler_d8_lerma1}Jerarquía de la red de drenaje según Strahler, representada sobre el sombreado del relieve de la cuenca Río Lerma 1.}
+\end{figure}
+
+\subsubsection{Patrón de drenaje}
+En el mapa se observa un patrón predominantemente dendrítico a subdendrítico: numerosos tributarios cortos se ramifican de forma irregular y confluyen en corrientes de órdenes mayores. El sombreado del DEM muestra que la red desciende desde las zonas de mayor relieve hacia corredores de menor elevación, donde se integran los cauces principales.
+% La interpretación es geomorfológica y se limita a la forma de la red y al relieve representado.
+
+% En los datos disponibles para este análisis no se identificó una capa de litología ni de fallas o lineamientos tectónicos. Por tanto, no es posible atribuir la geometría observada a controles litológicos o estructurales; esa relación requeriría incorporar y contrastar cartografía geológica independiente.
