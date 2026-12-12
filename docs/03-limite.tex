@@ -77,7 +77,57 @@ El sombreado de la Figura \ref{fig:hillshade_cuenca_lerma1} muestra un relieve c
 \subsection{Dirección y acumulación de flujo}
 % Calcular la dirección de flujo mediante el algoritmo D8 con whitebox::wbt\_d8\_pointer() y la acumulación con whitebox::wbt\_d8\_flow\_accumulation().
 
-[Agragar interpretación, mapas, gráficas o tablas]
+Para estimar la red de flujo se procesó el DEM de la cuenca \textit{Río Lerma 1} con un buffer de 10 km alrededor de esta, de modo que el cálculo considerara el terreno exterior que puede aportar flujo hacia el polígono. El DEM tiene una resolución aproximada de 71.86 m. Antes del cálculo se revisaron las celdas sin dato, se corrigieron pozos de una celda y se brecharon depresiones. No se encontraron vacíos internos que requirieran relleno; la corrección de pozos modificó 4,331 celdas y el breaching modificó 128,602. La Figura \ref{fig:acondicionamiento_dem_d8_lerma1} presenta el DEM de entrada y los cambios de las etapas de acondicionamiento.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{./img/03-limite/acondicionamiento_dem_d8_lerma1.png}
+  \caption{\label{fig:acondicionamiento_dem_d8_lerma1}DEM de entrada y cambios producidos durante el acondicionamiento hidrológico del terreno.}
+\end{figure}
+
+Con el DEM acondicionado, el algoritmo D8 asignó a cada celda una de ocho direcciones posibles, según la pendiente descendente más pronunciada hacia una celda vecina. A partir de este puntero se calculó la acumulación, expresada como número de celdas contribuyentes. En la Figura \ref{fig:mapas_direccion_acumulacion_d8_lerma1}, los valores altos de acumulación forman corredores de convergencia y permiten reconocer los cauces potenciales; el mapa de direcciones representa la orientación local del flujo en cada celda.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\linewidth]{./img/03-limite/mapas_direccion_acumulacion_d8_lerma1.png}
+  \caption{\label{fig:mapas_direccion_acumulacion_d8_lerma1}Dirección D8, acumulación de flujo y red de drenaje estimada para la cuenca \textit{Río Lerma 1}.}
+\end{figure}
+
+La acumulación máxima dentro de la cuenca fue de 400,556 celdas, consistente con la concentración de aportes en los cauces principales. Para extraer la red se aplicó el umbral de 100 celdas usado en el ejercicio de clase; con la resolución del DEM equivale aproximadamente a 0.52 km$^2$ de área contribuyente por celda. La red resultante contiene 30,545 celdas de cauce. Su longitud estimada es de 2,195.04 km y la densidad de drenaje aproximada, de 1.061 km/km$^2$.
+% Estas dos últimas cifras se calcularon multiplicando el número de celdas de cauce por el tamaño de píxel; son aproximaciones ráster, no mediciones vectoriales ni observaciones de cauces en campo.
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{|l|r|}
+    \hline
+    \textbf{Indicador} & \textbf{Resultado} \\\hline
+    Área de la cuenca & 2,068.14 km$^2$ \\\hline
+    Resolución del DEM & 71.86 m \\\hline
+    Elevación mínima--máxima & 2,563--4,632 m \\\hline
+    Acumulación máxima & 400,556 celdas \\\hline
+    Umbral de extracción & 100 celdas (aprox. 0.52 km$^2$) \\\hline
+    Celdas de cauce & 30,545 \\\hline
+    Longitud de cauces aproximada & 2,195.04 km \\\hline
+    Densidad de drenaje aproximada & 1.061 km/km$^2$ \\\hline
+  \end{tabular}
+  \caption{\label{tab:resumen_d8_lerma1}Resumen del análisis de dirección, acumulación y extracción de cauces D8.}
+\end{table}
+
+La distribución de direcciones (Figura \ref{fig:frecuencia_direcciones_d8_lerma1}) es relativamente repartida entre las ocho categorías: Norte presenta la mayor frecuencia (16.98\%) y Sureste la menor (9.29\%). Estos porcentajes describen la orientación local de las celdas.
+% y no deben interpretarse como la dirección única del río principal o como una medición de caudal. 
+La distribución de acumulación (Figura \ref{fig:distribucion_acumulacion_d8_lerma1}) está sesgada hacia valores bajos: la mayoría de las celdas aporta a pocos vecinos y solo una proporción pequeña concentra grandes áreas contribuyentes, patrón que explica la aparición de corredores de drenaje bien definidos.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{./img/03-limite/frecuencia_direcciones_d8_lerma1.png}
+  \caption{\label{fig:frecuencia_direcciones_d8_lerma1}Porcentaje de celdas por código de dirección D8 en la cuenca.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{./img/03-limite/distribucion_acumulacion_d8_lerma1.png}
+  \caption{\label{fig:distribucion_acumulacion_d8_lerma1}Distribución de la acumulación de flujo en escala logarítmica.}
+\end{figure}
 
 
 \subsection{Contexto hidroclimático}
