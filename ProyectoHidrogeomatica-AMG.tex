@@ -37,54 +37,24 @@
 \geometry{headheight=2.2cm, top=2.5cm}
 
 \begin{document}
-Portada
-
-Índice
-
-\section*{Instrucciones:}
-\begin{itemize}
-  \item Todas son cosas que hemos visto en clase
-  \item Esperamos tener tablas, gráficas y mapas.
-  \item El código que puedan agregar pónganlo en anexos o los archivos .R.
-\end{itemize}
+\input{./docs/00-portada}
+\pagenumbering{roman}
 
 \newpage
+\tableofcontents % Índice de contenido automático
+\newpage
+\listoftables % Índice de tablas automático
+\newpage
+\listoffigures
+
+\newpage
+\clearpage
+\pagenumbering{arabic}
 \input{./docs/01-introduccion}
 % \input{./docs/02-descripcion}
 \input{./docs/02-delimitacion}
 \input{./docs/03-hidroclimatologia}
-
-% \section{Estaciones meteorológicas}
-% [texo]
-
-% \section{Interpolación de valores}
-% (temperatura y precipitación)
-
-% [texo]
-
-% \section{Descripción de las características climáticas}
-
-% \section{Clasificación climática}(de acuerdo con Enriqueta García, de al menos una estación, \textbf{Clase del 3 de noviembre})
-
-% [texo]
-
-% \section{Red de drenaje}
-% [texo]
-
-% \section{Orden de drenaje}
-% [texo]
-
-% \section{Patrón de drenaje}
-% [texo]
-
-% \section{Forma de la cuenca}
-% [texo]
-
-% \section{Pendiente de la cuenca}
-% [texo]
-
-\section{Conclusiones}
-[texo]
+\input{./docs/04-conclusiones}
 
 % Bibliografía
 % apalike genera referencias autor-fecha compatibles con el formato APA básico.

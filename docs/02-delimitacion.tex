@@ -80,7 +80,9 @@ El sombreado de la Figura \ref{fig:hillshade_cuenca_lerma1} muestra un relieve c
 \subsection{Dirección y acumulación de flujo}
 % Calcular la dirección de flujo mediante el algoritmo D8 con whitebox::wbt\_d8\_pointer() y la acumulación con whitebox::wbt\_d8\_flow\_accumulation().
 
-Para estimar la red de flujo se procesó el DEM de la cuenca \textit{Río Lerma 1} con un buffer de 10 km alrededor de esta, de modo que el cálculo considerara el terreno exterior que puede aportar flujo hacia el polígono. El DEM tiene una resolución aproximada de 71.86 m. Antes del cálculo se revisaron las celdas sin dato, se corrigieron pozos de una celda y se brecharon depresiones. No se encontraron vacíos internos que requirieran relleno; la corrección de pozos modificó 4,331 celdas y el breaching modificó 128,602. La Figura \ref{fig:acondicionamiento_dem_d8_lerma1} presenta el DEM de entrada y los cambios de las etapas de acondicionamiento.
+Para estimar la red de flujo se procesó el DEM de la cuenca \textit{Río Lerma 1} con un buffer de 10 km alrededor de esta, de modo que el cálculo considerara el terreno exterior que puede aportar flujo hacia el polígono. El DEM tiene una resolución aproximada de 71.86 m. Antes del cálculo se revisaron las celdas sin dato, se corrigieron pozos de una celda y se brecharon depresiones. 
+% No se encontraron vacíos internos que requirieran relleno; la corrección de pozos modificó 4,331 celdas y el breaching modificó 128,602.
+La Figura \ref{fig:acondicionamiento_dem_d8_lerma1} presenta el DEM de entrada y los cambios de las etapas de acondicionamiento.
 
 \begin{figure}[H]
   \centering
@@ -134,7 +136,25 @@ La distribución de acumulación (Figura \ref{fig:distribucion_acumulacion_d8_le
 
 
 \subsection{Pendiente de la cuenca}
-[Agragar interpretación, mapas, gráficas o tablas]
+La pendiente se calculó sobre el DEM acondicionado con \texttt{terra::terrain()} y se expresó en porcentaje. La pendiente media de la cuenca es de 10.72\%, con mediana de 5.74\%, desviación estándar de 12.50\% y recorrido de 0.00--95.72\%. El valor medio es mayor que la mediana, por lo que la distribución presenta pendiente positiva: la mayoría del área tiene inclinaciones moderadas o bajas, mientras que una minoría muy escarpada eleva el promedio.
+
+\input{./docs/02-delimitacion-pendiente-tabla.tex}
+
+La distribución por clases indica que 38.24\% del área corresponde a relieve plano, 15.93\% a suave y 13.43\% a moderado. En conjunto, esas superficies reúnen 67.60\% del área y se localizan principalmente en el valle central y algunas superficies de menor energía topográfica. Los sectores accidentados y escarpados representan 31.07\% del área combinada, y el 1.32\% restante supera el 50\% de pendiente. Estas zonas se concentran principalmente en los bordes y laderas montañosas; por ello pueden presentar mayor velocidad del escurrimiento y mayor potencial erosivo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{./img/02-delimitacion/pendiente_relieve_lerma1.png}
+  \caption{\label{fig:pendiente_relieve_lerma1}Clasificación de la pendiente de la cuenca \textit{Río Lerma 1}.}
+\end{figure}
+
+La curva hipsométrica se obtuvo con \texttt{ggplot2::stat\_ecdf()} a partir de las elevaciones válidas dentro de la cuenca. La elevación mínima es 2,564 m y la máxima 4,632 m. La integral hipsométrica calculada es 13.88\%, con una distribución que concentra una gran proporción del área entre cotas cercanas al mínimo. Según los umbrales del material de clase (superior a 60\% para juventud, alrededor de 47\% para madurez e inferior a 30\% para vejez) la cuenca se interpreta como fase de vejez.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{./img/02-delimitacion/curva_hipsometrica_lerma1.png}
+  \caption{\label{fig:curva_hipsometrica_lerma1}Curva hipsométrica acumulada de la cuenca \textit{Río Lerma 1}.}
+\end{figure}
 
 
 \input{./docs/02-delimitacion-red_drenaje}
