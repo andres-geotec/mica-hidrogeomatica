@@ -37,9 +37,9 @@ if (nrow(cuenca) != 1L) stop("Se esperaba exactamente una cuenca con id_cuenca =
 cuenca <- sf::st_make_valid(cuenca)
 # Proyecta el polígono a UTM 14N para medir distancias en metros.
 cuenca_utm <- sf::st_transform(cuenca, 32614)
-# Define el radio de búsqueda alrededor del límite de la cuenca, en metros.
-radio_busqueda_m <- 50000
-# Crea un buffer de 50 km que delimita el área para localizar estaciones candidatas.
+# Define el radio de búsqueda de 5 km alrededor del límite de la cuenca, en metros.
+radio_busqueda_m <- 5000
+# Crea un buffer de 5 km que delimita el área para localizar estaciones candidatas.
 buffer_busqueda <- sf::st_buffer(cuenca_utm, dist = radio_busqueda_m)
 # Repara las geometrías municipales para evitar errores en las intersecciones espaciales.
 municipios_utm <- sf::st_transform(sf::st_make_valid(municipios), 32614)
@@ -415,7 +415,7 @@ estaciones_geograficas <- estaciones_candidatas[coordenadas_validas, , drop = FA
 if (nrow(estaciones_geograficas) == 0L) stop("No hay estaciones con coordenadas válidas para el análisis espacial.")
 # Convierte las coordenadas WGS84 de las estaciones en puntos sf.
 puntos_estaciones <- sf::st_as_sf(estaciones_geograficas, coords = c("lon", "lat"), crs = 4326, remove = FALSE)
-# Proyecta los puntos al sistema métrico usado para el buffer de 50 km.
+# Proyecta los puntos al sistema métrico usado para el buffer de 5 km.
 puntos_estaciones_utm <- sf::st_transform(puntos_estaciones, sf::st_crs(cuenca_utm))
 # Identifica las estaciones que se encuentran dentro o en el límite de la cuenca.
 dentro_cuenca <- lengths(sf::st_covered_by(puntos_estaciones_utm, cuenca_utm)) > 0
@@ -425,10 +425,10 @@ distancia_cuenca_km <- as.numeric(sf::st_distance(puntos_estaciones_utm, cuenca_
 puntos_estaciones_utm$clasificacion <- ifelse(dentro_cuenca, "Dentro", "Cercana")
 # Añade la distancia al polígono en kilómetros a cada punto espacial.
 puntos_estaciones_utm$distancia_km <- round(distancia_cuenca_km, 3)
-# Selecciona puntos interiores y estaciones ubicadas a no más de 50 km del límite de la cuenca.
+# Selecciona puntos interiores y estaciones ubicadas a no más de 5 km del límite de la cuenca.
 seleccion_estaciones <- dentro_cuenca | distancia_cuenca_km <= radio_busqueda_m / 1000
 # Detiene el proceso si ninguna estación quedó dentro del alcance de búsqueda definido.
-if (!any(seleccion_estaciones)) stop("No se encontraron estaciones dentro de la cuenca ni a 50 km de su límite.")
+if (!any(seleccion_estaciones)) stop("No se encontraron estaciones dentro de la cuenca ni a 5 km de su límite.")
 # Conserva las estaciones seleccionadas y agrega clase espacial y distancia al límite.
 tabla_estaciones <- sf::st_drop_geometry(puntos_estaciones_utm[seleccion_estaciones, ])
 # Marca como Dentro las estaciones interiores y como Cercana las que están fuera del polígono.
@@ -438,7 +438,7 @@ tabla_estaciones$distancia_km <- round(distancia_cuenca_km[seleccion_estaciones]
 # Ordena primero las estaciones dentro y después las cercanas de menor a mayor distancia.
 tabla_estaciones <- tabla_estaciones[order(match(tabla_estaciones$clasificacion, c("Dentro", "Cercana")), tabla_estaciones$distancia_km, tabla_estaciones$nsta), , drop = FALSE]
 # Guarda el inventario completo con nombre, situación, entidad, municipio, coordenadas, altitud y distancia.
-utils::write.csv(tabla_estaciones, file.path(carpeta_procesada, "estaciones_smn_lerma1_50km.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+utils::write.csv(tabla_estaciones, file.path(carpeta_procesada, "estaciones_smn_lerma1_5km.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 # Conserva en la serie mensual solo las estaciones incluidas en el inventario espacial.
 series_smn <- series_candidatas[series_candidatas$nsta %in% tabla_estaciones$nsta, , drop = FALSE]
 # Ordena las series seleccionadas por estación, año y orden de mes.
@@ -490,7 +490,7 @@ utils::write.csv(resumen_imputacion, file.path(carpeta_procesada, "resumen_imput
 puntos_mapa <- puntos_estaciones_utm[seleccion_estaciones, ]
 # Construye el mapa con el buffer de búsqueda, el límite de cuenca y las estaciones.
 mapa_estaciones <- ggplot2::ggplot() +
-  # Dibuja el área de búsqueda de 50 km con relleno suave para distinguirla de la cuenca.
+  # Dibuja el área de búsqueda de 5 km con relleno suave para distinguirla de la cuenca.
   ggplot2::geom_sf(data = buffer_busqueda, fill = "#E8F0F7", color = "#6B879B", linetype = "dashed", linewidth = 0.45) +
   # Resalta el polígono de la cuenca Río Lerma 1.
   ggplot2::geom_sf(data = cuenca_utm, fill = "#F3D36B", color = "#6F5411", linewidth = 0.65) +
@@ -501,7 +501,7 @@ mapa_estaciones <- ggplot2::ggplot() +
   # Ajusta la vista al buffer y mantiene las distancias en el sistema UTM 14N.
   ggplot2::coord_sf(crs = sf::st_crs(cuenca_utm), datum = NA, expand = FALSE) +
   # Explica el alcance espacial y el sistema de coordenadas del mapa.
-  ggplot2::labs(title = "Estaciones meteorológicas SMN — Río Lerma 1", subtitle = "Estaciones dentro de la cuenca y hasta 50 km de su límite", x = "Este UTM 14N (m)", y = "Norte UTM 14N (m)") +
+  ggplot2::labs(title = "Estaciones meteorológicas SMN — Río Lerma 1", subtitle = "Estaciones dentro de la cuenca y hasta 5 km de su límite", x = "Este UTM 14N (m)", y = "Norte UTM 14N (m)") +
   # Aplica un tema simple que mantiene legibles el polígono, buffer y puntos.
   ggplot2::theme_minimal()
 # Exporta el mapa de distribución de estaciones en alta resolución.
@@ -540,7 +540,7 @@ lineas_tabla_latex <- c(
   # Reduce el espacio entre columnas para que la tabla quepa dentro del ancho de página.
   "\\setlength{\\tabcolsep}{4pt}",
   "\\begin{longtable}{|r|p{2.6cm}|p{3.4cm}|l|r|r|r|r|}",
-  "\\caption{Estaciones meteorológicas del SMN dentro de la cuenca y hasta 50 km de su límite.}\\label{tab:estaciones_smn_lerma1} \\\\",
+  "\\caption{Estaciones meteorológicas del SMN dentro de la cuenca y hasta 5 km de su límite.}\\label{tab:estaciones_smn_lerma1} \\\\",
   "\\hline",
   "\\textbf{Clave} & \\textbf{Estación} & \\textbf{Municipio / entidad} & \\textbf{Ubicación} & \\textbf{Dist. (km)} & \\textbf{Latitud} & \\textbf{Longitud} & \\textbf{Altitud (m)} \\\\ \\hline",
   "\\endfirsthead",
@@ -569,7 +569,7 @@ print(resumen_estaciones, row.names = FALSE)
 # Imprime el resumen del proceso de imputación de faltantes.
 print(resumen_imputacion, row.names = FALSE)
 # Informa las rutas principales de los archivos y el mapa que se generaron.
-message("Tabla detallada: data_procesada/smn_lerma1/estaciones_smn_lerma1_50km.csv")
+message("Tabla detallada: data_procesada/smn_lerma1/estaciones_smn_lerma1_5km.csv")
 # Informa la ruta de la serie mensual estructurada sin modificar.
 message("Series originales: data_procesada/smn_lerma1/series_mensuales_smn_lerma1_originales.csv")
 # Informa la ruta de la serie con columnas interpoladas.

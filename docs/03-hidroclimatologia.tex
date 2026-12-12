@@ -1,23 +1,25 @@
 \section{Hidroclimatología e Interpolación Espacial}
 
 \subsection{Estaciones meteorológicas}
-Para identificar estaciones próximas a la cuenca \textit{Río Lerma 1} (id\_cuenca = 1201), se consultaron los catálogos estatales del Servicio Meteorológico Nacional (SMN) correspondientes a las entidades que intersectan un buffer de 50 km alrededor de la cuenca. El catálogo se cruzó con los municipios de esa zona; posteriormente, las coordenadas de cada archivo mensual permitieron seleccionar las estaciones dentro del polígono o a una distancia máxima de 50 km de su límite. La Figura \ref{fig:estaciones_smn_lerma1} muestra la distribución espacial y la Tabla \ref{tab:estaciones_smn_lerma1} contiene sus claves, nombres, ubicación, coordenadas, elevación y distancia al límite de la cuenca.
-
-Se identificaron 365 estaciones: 46 dentro de la cuenca (12.6\%) y 319 a no más de 50 km de su límite (87.4\%). La red cercana amplía el contexto regional, aunque la mayoría de los puntos está fuera del polígono y su representatividad para la cuenca debe evaluarse considerando distancia y elevación.
+Para identificar estaciones próximas a la cuenca \textit{Río Lerma 1}, se consultaron los catálogos estatales del Servicio Meteorológico Nacional (SMN) correspondientes a las entidades que intersectan un buffer de 5 km alrededor de la cuenca. El catálogo se cruzó con los municipios de esa zona; posteriormente, las coordenadas de cada archivo mensual permitieron seleccionar las estaciones dentro del polígono o a una distancia máxima de 5 km de su límite. La Figura \ref{fig:estaciones_smn_lerma1} muestra la distribución espacial y la Tabla \ref{tab:estaciones_smn_lerma1} contiene sus claves, nombres, ubicación, coordenadas, elevación y distancia al límite de la cuenca. Se identificaron 66 estaciones: 45 dentro de la cuenca (68.2\%) y 21 fuera de ella, a no más de 5 km del límite (31.8\%). 
+% La proximidad por sí sola no garantiza representatividad climática; también deben considerarse la elevación y la cobertura temporal de cada estación.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.9\linewidth]{./img/03-hidroclimatologia/estaciones_smn_cuenca_lerma1.png}
-  \caption{\label{fig:estaciones_smn_lerma1}Estaciones del SMN dentro de la cuenca \textit{Río Lerma 1} y en un radio de 50 km desde su límite.}
+  \caption{\label{fig:estaciones_smn_lerma1}Estaciones del SMN dentro de la cuenca \textit{Río Lerma 1} y en un radio de 5 km desde su límite.}
 \end{figure}
 
 \input{./docs/03-hidroclimatologia-estaciones-tabla.tex}
 
-Los archivos \texttt{mes*.txt} del SMN contienen estadística mensual histórica por estación; no son las normales climatológicas OMM de 1991--2020, que el catálogo publica por separado. De los archivos mensuales se organizaron los registros por estación, año y mes, con precipitación máxima en 24 horas, precipitación total mensual, evaporación y variables de temperatura máxima, mínima y media. El inventario espacial y las series estructuradas se guardaron en CSV para permitir su consulta y análisis posterior.
+% Los archivos \texttt{mes*.txt} del SMN contienen estadística mensual histórica por estación; no son las normales climatológicas OMM de 1991--2020, que el catálogo publica por separado. 
+De los archivos mensuales se organizaron los registros por estación, año y mes, con precipitación máxima en 24 horas, precipitación total mensual, evaporación y variables de temperatura máxima, mínima y media.
+% El inventario espacial y las series estructuradas se guardaron en CSV para permitir su consulta y análisis posterior.
 
-Los valores ausentes se estimaron con interpolación lineal de \texttt{zoo::na.approx()}, agrupando por estación, variable y mes del calendario y usando el año como eje temporal. Así, por ejemplo, los faltantes de enero se estiman solo con los valores de enero de otros años, sin mezclar la estacionalidad de meses diferentes. Se conservaron los datos originales y se agregaron columnas con sufijo \texttt{\_interp}; los extremos de cada serie no se extrapolaron y pueden permanecer ausentes. La interpolación no sustituye la revisión de la calidad de los registros, especialmente cuando existen periodos largos sin observaciones.
+Los valores ausentes se estimaron con interpolación lineal \texttt{zoo::na.approx()}, agrupando por estación, variable y mes del calendario y usando el año como eje temporal. Así, por ejemplo, los faltantes de enero se estiman solo con los valores de enero de otros años, sin mezclar la estacionalidad de meses diferentes.
+% Se conservaron los datos originales y se agregaron columnas con sufijo \texttt{\_interp}; los extremos de cada serie no se extrapolaron y pueden permanecer ausentes. La interpolación no sustituye la revisión de la calidad de los registros, especialmente cuando existen periodos largos sin observaciones.
 
-La serie reúne 166\,308 registros estación-año-mes. La Tabla \ref{tab:imputacion_smn_lerma1} resume los faltantes y los valores completados. Los faltantes restantes incluyen extremos de serie (sin extrapolación), grupos estación-mes con menos de dos observaciones y meses para los que el SMN no proporciona valores. En el conjunto seleccionado, cada una de las cuatro variables de temperatura cuenta con observaciones: se interpolaron 10\,085 faltantes por variable y 15\,380 permanecen ausentes. La precipitación presenta la menor cantidad de faltantes restantes, mientras que la evaporación conserva la mayor, por lo que su cobertura debe tomarse en cuenta en análisis posteriores.
+La serie reúne 27,600 registros estación-año-mes. La Tabla \ref{tab:imputacion_smn_lerma1} resume los faltantes y los valores completados. Los faltantes restantes incluyen extremos de serie (sin extrapolación), grupos estación-mes con menos de dos observaciones y meses para los que el SMN no proporciona valores. En el conjunto seleccionado, cada una de las cuatro variables de temperatura cuenta con observaciones: se interpolaron 1,672 faltantes por variable y 1,591 permanecen ausentes. La precipitación presenta la menor cantidad de faltantes restantes, mientras que la evaporación conserva la mayor.%, por lo que su cobertura debe tomarse en cuenta en análisis posteriores.
 
 \begin{table}[H]
   \centering
@@ -26,14 +28,14 @@ La serie reúne 166\,308 registros estación-año-mes. La Tabla \ref{tab:imputac
   \begin{tabular}{|p{5.2cm}|r|r|r|}
     \hline
     \textbf{Variable} & \textbf{Faltantes originales} & \textbf{Interpolados} & \textbf{Faltantes restantes} \\\hline
-    Precipitación máxima en 24 h & 12\,799 & 8\,802 & 3\,997 \\\hline
-    Precipitación total mensual & 12\,799 & 8\,802 & 3\,997 \\\hline
-    Evaporación mensual & 61\,826 & 23\,043 & 38\,783 \\\hline
-    Temperatura máx. promedio & 25\,465 & 10\,085 & 15\,380 \\\hline
-    Temperatura máx. extrema & 25\,465 & 10\,085 & 15\,380 \\\hline
-    Temperatura mín. promedio & 25\,465 & 10\,085 & 15\,380 \\\hline
-    Temperatura mín. extrema & 25\,465 & 10\,085 & 15\,380 \\\hline
-    Temperatura media & 25\,465 & 10\,085 & 15\,380 \\\hline
+    Precipitación máxima en 24 h & 2,125 & 1,423 & 702 \\\hline
+    Precipitación total mensual & 2,125 & 1,423 & 702 \\\hline
+    Evaporación mensual & 7,858 & 4,101 & 3,757 \\\hline
+    Temperatura máx. promedio & 3,263 & 1,672 & 1,591 \\\hline
+    Temperatura máx. extrema & 3,263 & 1,672 & 1,591 \\\hline
+    Temperatura mín. promedio & 3,263 & 1,672 & 1,591 \\\hline
+    Temperatura mín. extrema & 3,263 & 1,672 & 1,591 \\\hline
+    Temperatura media & 3,263 & 1,672 & 1,591 \\\hline
   \end{tabular}
   \caption{\label{tab:imputacion_smn_lerma1}Resumen de la interpolación lineal de faltantes en las series mensuales del SMN.}
 \end{table}
