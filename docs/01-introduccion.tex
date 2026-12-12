@@ -5,9 +5,14 @@ El análisis morfométrico e hidroclimático de una cuenca mediante herramientas
 
 A la par de la caracterización física, el componente hidroclimático aborda el estado medio de la atmósfera y la distribución espacio-temporal de la temperatura y la precipitación. El estudio del balance de energía superficial ($R_n = H + LE + G$) y la razón de Bowen ($\beta = H/LE$) permite cuantificar qué proporción de la radiación neta disponible calienta el aire o se destina al proceso de evapotranspiración. La integración de estos factores mediante la interpolación espacial de variables meteorológicas y la aplicación de la clasificación climática de Wladimir Köppen modificada por Enriqueta García para México proporciona un diagnóstico preciso de las condiciones ambientales que condicionan la disponibilidad hídrica regional \citep{inegi_clima_2004}.
 
-\subsection{Datos de insumo}
+
+\subsection{Descripción del área de estudio}
 El presente estudio aplica esta metodología multidisciplinaria a la cuenca \textit{Río Lerma 1}, perteneciente a la Región Hidrológica \textit{Lerma Santiago Pacífico}, una de las regiones hidrográficas de mayor relevancia demográfica, agrícola e industrial en el país.
 
+La cuenca seleccionada, \textit{Río Lerma 1}, se localiza en el centro de México, principalmente en el Estado de México. Su relieve combina el valle de Toluca con sierras circundantes, y su clima templado subhúmedo presenta una marcada temporada de lluvias en verano. Esta ubicación y variación topográfica influyen en la disponibilidad de agua y en el balance de energía superficial de la cuenca.
+
+
+\subsection{Datos de insumo}
 Para garantizar la reproducibilidad y precisión del análisis cartográfico y numérico desarrollado en el lenguaje de programación R, se utilizan los siguientes conjuntos de datos y fuentes oficiales:
 
 \begin{itemize}
@@ -16,3 +21,28 @@ Para garantizar la reproducibilidad y precisión del análisis cartográfico y n
   \item \textbf{Información Climatológica y Estaciones:} Datos de normales climatológicas mensuales extraídos del catálogo del Servicio Meteorológico Nacional (SMN) y criterios de delimitación climática del INEGI \citep{smn_normales}.
   \item \textbf{Modelado Numérico de Terreno y Reanálisis:} Modelos Digitales de Elevación (DEM) para la caracterización topográfica y datos de Copernicus Climate Change Service ERA5-Land para el balance energético de la superficie \citep{era5_land_cds}.
 \end{itemize}
+
+
+\subsection{Contexto hidrológico}
+La cuenca \textit{Río Lerma 1} se encuentra dentro del Estado de México y es parte del la Región hidrológica \textit{Lerma Santiago Pacífico}. Además, es adyacente con las regiones hidrológicas \textit{Aguas del Valle de México} y \textit{Balsas}. En la Figura \ref{fig:mapa_regiones_hidrologicas} se muestran las regiones hidrológicas que forman parte del Estado de México, mientras que en la Tabla \ref{tab:tabla_regiones_hidrologicas} se muestra el listado de las mismas.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\linewidth]{./img/01-introduccion/mapa_regiones_hidrologicas.png}
+  \caption{\label{fig:mapa_regiones_hidrologicas}Mapa de las regiones hidrológicas de que intersectan con el Estado de México.}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{|c|l|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Id de la región hidrológica}} & \multicolumn{1}{c|}{\textbf{Nombre de la región hidrológica}} \\ \hline
+    09 &               Golfo Norte\\\hline 
+    13 & Aguas del Valle de México\\\hline
+    08 &   Lerma Santiago Pacífico\\\hline
+    04 &                    Balsas\\\hline
+  \end{tabular}
+  \caption{Regiones hidrológicas que intersectan con el Estado de México.}
+  \label{tab:tabla_regiones_hidrologicas}
+\end{table}
+

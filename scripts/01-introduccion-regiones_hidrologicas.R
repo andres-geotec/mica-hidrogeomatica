@@ -66,7 +66,7 @@ mapa_regiones_hidrologicas <- ggplot() +
   theme_minimal()
 
 ggsave(
-  filename = "./imgs/mapa_regiones_hidrologicas.png",
+  filename = "./img/01-introduccion/mapa_regiones_hidrologicas.png",
   plot = mapa_regiones_hidrologicas,
   width = 10,
   height = 8,
